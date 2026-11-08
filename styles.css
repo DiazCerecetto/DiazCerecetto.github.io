@@ -454,7 +454,6 @@ article:has(a:focus-visible) {
 
 main.cv {
   display: block;
-  counter-reset: seccion;
 }
 
 .subtitulo {
@@ -469,7 +468,7 @@ main.cv {
   border-top: 1px solid var(--linea);
 }
 
-/* Título de sección con su número; en escritorio queda fijo mientras se recorre la sección */
+/* En escritorio, el título queda fijo mientras se recorre la sección */
 
 .cv section > h2,
 .trayectoria summary > h2 {
@@ -479,20 +478,6 @@ main.cv {
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-wrap: balance;
-  counter-increment: seccion;
-}
-
-.cv section > h2::before,
-.trayectoria summary > h2::before {
-  content: counter(seccion, decimal-leading-zero);
-  display: block;
-  margin-bottom: 0.35rem;
-  font-family: var(--fuente-texto);
-  font-size: 0.95rem;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0;
-  color: var(--acento);
 }
 
 @media (min-width: 52rem) {
