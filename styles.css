@@ -428,6 +428,17 @@ article a.secundario::after {
   content: none;
 }
 
+/* Pie de tarjeta con más de un enlace: el primero es el principal */
+article p.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
+article p.pie-enlaces a.secundario::after {
+  content: "→";
+}
+
 a:focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: 2px;
@@ -462,6 +473,10 @@ article:has(a:focus-visible) {
 
   article:hover a.secundario:not(:hover) {
     background-size: 0 1px;
+  }
+
+  article:hover a.secundario:not(:hover)::after {
+    translate: 0 0;
   }
 }
 
